@@ -1,0 +1,177 @@
+.ocean-section {
+  position: relative;
+  background: var(--ocean-abyss);
+  overflow: hidden;
+}
+
+.ocean-pinned {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5.5rem 0 3rem;
+}
+
+.ocean-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2rem, 4vh, 3.2rem);
+}
+
+.ocean-title {
+  font-size: clamp(2.4rem, 4.8vw, 4.4rem);
+  margin-top: 1rem;
+  text-transform: uppercase;
+}
+
+.ocean-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 220px;
+}
+
+.ocean-progress-bar {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.16);
+  position: relative;
+  overflow: hidden;
+}
+
+.ocean-progress-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--champagne-gold);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.ocean-progress-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--champagne-gold);
+}
+
+.ocean-track-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.ocean-track {
+  display: flex;
+  gap: clamp(1.5rem, 3vw, 2.8rem);
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+  width: max-content;
+  will-change: transform;
+}
+
+.ocean-card {
+  width: clamp(300px, 62vw, 760px);
+  flex-shrink: 0;
+  position: relative;
+  display: grid;
+  grid-template-rows: clamp(240px, 46vh, 460px) auto;
+  background: rgba(11, 34, 57, 0.28);
+  border: 1px solid rgba(201, 168, 106, 0.16);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.ocean-card-media {
+  position: relative;
+  overflow: hidden;
+}
+
+.ocean-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-luxury);
+}
+
+.ocean-card:hover .ocean-card-img {
+  transform: scale(1.05);
+}
+
+.ocean-card-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(4, 13, 22, 0.78) 0%, transparent 55%);
+}
+
+.ocean-card-index {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.5rem;
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 300;
+  color: var(--champagne-bright);
+  line-height: 1;
+}
+
+.ocean-card-depth {
+  position: absolute;
+  bottom: 1.4rem;
+  right: 1.5rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(246, 242, 234, 0.8);
+}
+
+.ocean-card-body {
+  padding: 1.6rem 2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.ocean-card-sub {
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--champagne-gold);
+}
+
+.ocean-card-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.5vw, 2.15rem);
+  font-weight: 400;
+  color: var(--ivory-warm);
+}
+
+.ocean-card-caption {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  max-width: 580px;
+}
+
+@media (max-width: 768px) {
+  .ocean-pinned {
+    min-height: auto;
+    padding: var(--section-pad) 0;
+  }
+
+  .ocean-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ocean-track-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ocean-card {
+    width: 82vw;
+    scroll-snap-align: center;
+  }
+}
