@@ -1,0 +1,28 @@
+:root {
+  /* Core Palette */
+  --ocean-abyss: #040d16;
+  --ocean-deep: #071626;
+  --ocean-midnight: #0b2239;
+  --ocean-slate: #13314c;
+  --ocean-lagoon: #1a5b70;
+  --ivory-warm: #f6f2ea;
+  --ivory-soft: #eae3d5;
+  --sand-natural: #d8ccb8;
+  --champagne-gold: #c9a86a;
+  --champagne-bright: #e0c389;
+  --sunset-amber: #c67c52;
+  --text-muted: #9ba8b4;
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing & Layout */
+  --container-max: 1440px;
+  --gutter: clamp(1.5rem, 4vw, 4.5rem);
+  --section-pad: clamp(5rem, 10vw, 10rem);
+
+  /* Motion */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-slow: cubic-bezier(0.16, 1, 0.3, 1);
+}
