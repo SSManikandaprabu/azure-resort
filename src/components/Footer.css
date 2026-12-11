@@ -1,0 +1,135 @@
+.footer {
+  background: var(--ocean-abyss);
+  border-top: 1px solid rgba(201, 168, 106, 0.2);
+  padding: clamp(4rem, 7vw, 6.5rem) 0 2.5rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1.3fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  padding-bottom: 4rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-logo {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 300;
+  letter-spacing: 0.42em;
+  color: var(--ivory-warm);
+  margin-bottom: 0.5rem;
+}
+
+.footer-tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--champagne-gold);
+  margin-bottom: 1.4rem;
+}
+
+.footer-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  max-width: 300px;
+}
+
+.footer-heading {
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--champagne-gold);
+  margin-bottom: 1.3rem;
+}
+
+.footer-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--ivory-soft);
+}
+
+.footer-list a:hover {
+  color: var(--champagne-bright);
+}
+
+.footer-newsletter-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.footer-input {
+  flex: 1;
+  height: 46px;
+  padding: 0 1rem;
+  background: rgba(11, 34, 57, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  color: var(--ivory-warm);
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.footer-input:focus {
+  border-color: var(--champagne-gold);
+}
+
+.footer-sub-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 4px;
+  background: var(--champagne-gold);
+  color: var(--ocean-abyss);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease;
+}
+
+.footer-sub-btn:hover {
+  background: var(--champagne-bright);
+}
+
+.footer-sub-msg {
+  margin-top: 0.65rem;
+  font-size: 0.78rem;
+  color: var(--champagne-bright);
+}
+
+.footer-bottom {
+  padding-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.footer-legal {
+  display: flex;
+  gap: 1.8rem;
+}
+
+.footer-legal button:hover,
+.footer-legal a:hover {
+  color: var(--champagne-gold);
+}
+
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
