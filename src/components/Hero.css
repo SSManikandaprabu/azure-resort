@@ -1,0 +1,243 @@
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 640px;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: clamp(4rem, 9vh, 7.5rem);
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  transform: scale(1.12);
+  will-change: transform;
+  filter: saturate(1.06) contrast(1.04);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(4, 13, 22, 0.52) 0%,
+    rgba(4, 13, 22, 0.12) 40%,
+    rgba(4, 13, 22, 0.62) 78%,
+    rgba(4, 13, 22, 0.96) 100%
+  );
+  z-index: 1;
+}
+
+.hero-shimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 80% 50% at 50% 60%,
+    rgba(26, 91, 112, 0.16),
+    transparent 70%
+  );
+  animation: oceanBreath 9s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes oceanBreath {
+  0% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.hero-inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 3rem;
+}
+
+.hero-left {
+  max-width: 780px;
+}
+
+.hero-eyebrow {
+  margin-bottom: 1.4rem;
+}
+
+.hero-title {
+  font-size: clamp(3.3rem, 7.8vw, 7.2rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 0.96;
+  margin-bottom: 1.6rem;
+  text-transform: uppercase;
+}
+
+.hero-sub {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(246, 242, 234, 0.88);
+  max-width: 540px;
+  line-height: 1.45;
+  margin-bottom: 2.4rem;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2.5rem;
+}
+
+.hero-coords {
+  text-align: right;
+  font-size: 0.68rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(246, 242, 234, 0.68);
+  line-height: 1.8;
+}
+
+.hero-coords strong {
+  display: block;
+  color: var(--champagne-gold);
+  font-weight: 500;
+}
+
+.scroll-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(246, 242, 234, 0.75);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 46px;
+  background: rgba(246, 242, 234, 0.22);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--champagne-gold);
+  animation: scrollDrop 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes scrollDrop {
+  0% {
+    top: -100%;
+  }
+  50% {
+    top: 0%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+/* Floating Reservation Pill */
+.floating-reserve {
+  position: fixed;
+  right: var(--gutter);
+  bottom: 2rem;
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.55rem;
+  border-radius: 999px;
+  background: rgba(7, 22, 38, 0.78);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(201, 168, 106, 0.45);
+  color: var(--ivory-warm);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  transition: transform 0.45s var(--ease-luxury),
+    border-color 0.4s ease,
+    background 0.4s ease;
+}
+
+.floating-reserve:hover {
+  transform: translateY(-3px);
+  border-color: var(--champagne-bright);
+  background: rgba(11, 34, 57, 0.92);
+}
+
+.floating-reserve-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--champagne-gold);
+  box-shadow: 0 0 12px var(--champagne-gold);
+}
+
+@media (max-width: 900px) {
+  .hero-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-right {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .hero-coords {
+    text-align: left;
+  }
+}
+
+@media (max-width: 600px) {
+  .floating-reserve {
+    right: 1.25rem;
+    bottom: 1.25rem;
+    padding: 0.75rem 1.2rem;
+  }
+}
