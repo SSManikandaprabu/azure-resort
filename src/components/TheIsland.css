@@ -1,0 +1,136 @@
+.island-section {
+  position: relative;
+  padding: var(--section-pad) 0;
+  background: linear-gradient(180deg, var(--ocean-abyss) 0%, var(--ocean-deep) 100%);
+  overflow: hidden;
+}
+
+.island-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1.25fr;
+  gap: clamp(2.5rem, 5vw, 6rem);
+  align-items: center;
+}
+
+.island-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.island-title {
+  font-size: clamp(2.8rem, 5.4vw, 5.1rem);
+  margin-top: 1.4rem;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+}
+
+.island-lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--ivory-soft);
+  margin-bottom: 1.6rem;
+}
+
+.island-body {
+  font-size: 0.96rem;
+  color: var(--text-muted);
+  line-height: 1.85;
+  max-width: 500px;
+  margin-bottom: 2.8rem;
+}
+
+.island-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(201, 168, 106, 0.22);
+}
+
+.island-stat-val {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 300;
+  color: var(--champagne-bright);
+  line-height: 1.1;
+}
+
+.island-stat-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+}
+
+.island-visual {
+  position: relative;
+}
+
+.island-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0 35px 80px rgba(0, 0, 0, 0.55);
+}
+
+.island-img {
+  width: 100%;
+  height: 120%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.island-caption-card {
+  position: absolute;
+  left: -2.5rem;
+  bottom: 2.5rem;
+  max-width: 290px;
+  padding: 1.5rem 1.8rem;
+  background: rgba(4, 13, 22, 0.86);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(201, 168, 106, 0.25);
+  border-radius: 3px;
+}
+
+.island-caption-card p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.45;
+  color: var(--ivory-warm);
+}
+
+.island-caption-card span {
+  display: block;
+  margin-top: 0.65rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--champagne-gold);
+}
+
+@media (max-width: 1024px) {
+  .island-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .island-frame {
+    aspect-ratio: 16 / 11;
+  }
+
+  .island-caption-card {
+    left: 1.25rem;
+    bottom: 1.25rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .island-stats {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+}
